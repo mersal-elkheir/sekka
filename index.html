@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>سكة سلامة – مؤسسة مرسال الخير</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#1f6b45">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.webp"><link rel="apple-touch-icon" href="icon.webp">
+<style>body{font-family:Tahoma,Arial;text-align:center;padding-top:30vh;color:#1f6b45;font-size:18px}button{font:inherit;background:#1f6b45;color:#fff;border:0;border-radius:12px;padding:10px 26px}</style>
+</head><body><p id="m">جاري فتح «سكة سلامة»…</p>
+<script>
+var API='https://script.google.com/macros/s/AKfycbyqvP0lRQQ1E7X8hGE2lWJwmNzWFmBFmpwJ0E2nCKGIufnOTon83XF_eeHXX5B08pji/exec',HEAD=[].map.call(document.head.querySelectorAll('title,meta[name],link'),function(x){return x.outerHTML}).join('');
+function post(a,t,p){return fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({a:a,t:t,p:p})}).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(x){JSON.parse(x);return x})}
+window.google={script:{get run(){var s,f,r={withSuccessHandler:function(x){s=x;return r},withFailureHandler:function(x){f=x;return r},api:function(a,t,p){post(a,t,p).then(function(x){s(x)},function(e){f&&f(e)})}};return r}}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+function get(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
+function show(h){document.open();document.write(h.replace('<base target="_top">',HEAD));document.close()}
+function start(){var h=get('ss_p');
+ var q=post('page','',{v:h?get('ss_v'):''}).then(function(x){var d=JSON.parse(x).d;if(d.html)try{localStorage.setItem('ss_p',d.html);localStorage.setItem('ss_v',d.v)}catch(e){}return d.html});
+ if(h){q.catch(function(){});show(h)}else q.then(show).catch(function(){document.getElementById('m').innerHTML='أول مرة لازم يكون فيه نت.<br><br><button onclick="location.reload()">جرّب تاني</button>'})}
+window.addEventListener("load",function(){setTimeout(start,0)});
+</script></body></html>
